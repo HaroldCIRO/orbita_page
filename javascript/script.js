@@ -13,13 +13,13 @@ const CONFIG = {
 
         /* ===== PARTE: CLOSETS Y VESTIDORES ===== */
 
-        closetBanner: "img/banner_2.png",
-        closetDetalle: "img/orbita_2.jpg",
+        closetBanner: "/img/banner_2.png",
+        closetDetalle: "/img/orbita_2.jpg",
 
         /* ===== PARTE: EXHIBIDORES ===== */
 
-        exhibidorBanner: "img/banner_2.png",
-        exhibidorImg: "img/Exhibidor_Imagen_2.jpg",
+        exhibidorBanner: "/img/banner_2.png",
+        exhibidorImg: "/img/Exhibidor_Imagen_2.jpg",
 
         /* ===== PARTE: MUEBLES A MEDIDA ===== */
 
