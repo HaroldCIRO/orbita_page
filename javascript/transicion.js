@@ -8,7 +8,7 @@
 (() => {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const CFG = {
-        logo: '../img/logo_orbita.png', // logo que gira
+        logo: location.pathname.includes('/html/') ? '../img/logo_orbita.png' : 'img/logo_orbita.png',
         fondo: '#171716',      // color de las puertas
         oro: '#C9A24D',        // color del aro
         introCompleta: 1500,   // ms visibles en la primera página de la visita
