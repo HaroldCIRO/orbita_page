@@ -15,5 +15,5 @@ const PROCESOS = [
 ];
 const ANTES_DESPUES = [
     // EJEMPLO PROVISIONAL con fotos de muestra: reemplaza por fotos reales o bórralo.
-    { titulo: "Ejemplo de comparación (provisional)", descripcion: "Reemplaza estas fotos por el estado inicial y el resultado de un proyecto real.", antes: "img/banner_2.png", despues: "img/Closet_Vestier_1.jpg", activo: true }
+    { titulo: "Ejemplo de comparación (provisional)", descripcion: "ATN", antes: "img/banner_2.png", despues: "img/Closet_Vestier_1.jpg", activo: true }
 ];
