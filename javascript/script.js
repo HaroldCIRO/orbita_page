@@ -13,25 +13,25 @@ const CONFIG = {
 
         /* ===== PARTE: CLOSETS Y VESTIDORES ===== */
 
-        closetBanner: "/img/banner_2.png",
-        closetDetalle: "/img/orbita_2.jpg",
+        closetBanner: "../img/banner_2.png",
+        closetDetalle: "../img/orbita_2.jpg",
 
         /* ===== PARTE: EXHIBIDORES ===== */
 
-        exhibidorBanner: "/img/banner_2.png",
-        exhibidorImg: "/img/Exhibidor_Imagen_2.jpg",
+        exhibidorBanner: "../img/banner_2.png",
+        exhibidorImg: "../img/Exhibidor_Imagen_2.jpg",
 
         /* ===== PARTE: MUEBLES A MEDIDA ===== */
 
-        mueblesBanner: "/img/banner_2.png",
-        mueblesImg: "/img/Muebles_1.jpg",
+        mueblesBanner: "../img/banner_2.png",
+        mueblesImg: "../img/Muebles_1.jpg",
 
-        lines: ["/img/Exhibidor_Imagen_1.jpg", "/img/Closet_Vestier_1.jpg", "img/Muebles_1.jpg"],
-        gallery: ["/img/orbita_2.jpg", "/img/orbita_2.jpg", "/img/orbita_2.jpg", "/img/orbita_2.jpg"]
+        lines: ["../img/Exhibidor_Imagen_1.jpg", "../img/Closet_Vestier_1.jpg", "../img/Muebles_1.jpg"],
+        gallery: ["../img/orbita_2.jpg", "../img/orbita_2.jpg", "../img/orbita_2.jpg", "../img/orbita_2.jpg"]
     }
 };
 
-const NAV = [["Inicio", "/index.html"], ["Exhibidores", "/html/exhibidores.html"], ["Closets y vestidores", "/html/closets.html"], ["Muebles a medida", "/html/muebles.html"], ["Catálogo", "/html/catalogo.html"], ["Proyectos", "/html/proyectos.html"], ["Nosotros", "/html/nosotros.html"], ["Contacto", "/html/contacto.html"]];
+const NAV = [["Inicio", "../index.html"], ["Exhibidores", "../html/exhibidores.html"], ["Closets y vestidores", "../html/closets.html"], ["Muebles a medida", "../html/muebles.html"], ["Catálogo", "../html/catalogo.html"], ["Proyectos", "../html/proyectos.html"], ["Nosotros", "../html/nosotros.html"], ["Contacto", "../html/contacto.html"]];
 const LINES = [
     { id: "exhibidores", ph: "", t: "Exhibidores de Gorras y Tenis", d: "Exhibidores personalizados que organizan, protegen y dan protagonismo a tu colección, con soluciones diseñadas para cada espacio y estilo.", l: "Descubre los exhibidores", alt: "Exhibidor de colección con estantes para tenis y soportes para gorras en nogal con LED cálido" },
     { id: "closets", ph: "b", t: "Closets y Vestidores", d: "Soluciones a medida que aprovechan cada centímetro y convierten la organización diaria en una experiencia cómoda y elegante.", l: "Explora los vestidores", alt: "Vestidor contemporáneo de piso a techo con cajoneras y barras en madera natural" },
