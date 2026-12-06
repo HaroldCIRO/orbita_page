@@ -9,7 +9,7 @@ const CONFIG = {
 
     images: {
         hero: "img/banner.png",
-        about: "/img/orbita_2.jpg",
+        about: "img/orbita_2.jpg",
 
         /* ===== PARTE: CLOSETS Y VESTIDORES ===== */
 
