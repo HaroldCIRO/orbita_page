@@ -5,6 +5,7 @@
    Salida:  las puertas se cierran antes de cambiar de página.
    Ajustes rápidos: edita CFG.
    ===================================================================== */
+
 (() => {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const CFG = {
