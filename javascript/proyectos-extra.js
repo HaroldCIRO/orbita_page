@@ -15,7 +15,7 @@
             const d = document.createElement('dialog'); d.className = 'lb vid'; document.body.append(d);
             $('#procesos-grid').onclick = e => {
                 const b = e.target.closest('.play'); if (!b) return;
-                d.innerHTML = `<button type="button" class="x" aria-label="Cerrar">×</button><video controls autoplay playsinline src="${P[b.dataset.v].video}"></video>`; d.showModal();
+                d.innerHTML = `<button type="button" class="x" aria-label="Cerrar">×</button><video controls autoplay playsinline src="${withBase(P[b.dataset.v].video)}"></video>`; d.showModal();
             };
             d.addEventListener('click', e => { if (e.target === d || e.target.closest('.x')) d.close() });
             d.addEventListener('close', () => d.innerHTML = '');
@@ -29,7 +29,7 @@
         const arrows = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg>';
         const show = i => {
             const b = B[i];
-            stage.innerHTML = `<div class="ba"><img class="ph" src="${b.despues}" alt="Después: ${b.titulo}" decoding="async"><img class="ph top" src="${b.antes}" alt="Antes: ${b.titulo}" decoding="async"><span class="lbl l">ANTES</span><span class="lbl r">DESPUÉS</span><div class="line"></div><button type="button" class="knob" role="slider" aria-label="Comparar antes y después" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">${arrows}</button></div>${b.descripcion ? `<p class="ba-desc">${b.descripcion}</p>` : ''}`;
+            stage.innerHTML = `<div class="ba"><img class="ph" src="${withBase(b.despues)}" alt="Después: ${b.titulo}" decoding="async"><img class="ph top" src="${withBase(b.antes)}" alt="Antes: ${b.titulo}" decoding="async"><span class="lbl l">ANTES</span><span class="lbl r">DESPUÉS</span><div class="line"></div><button type="button" class="knob" role="slider" aria-label="Comparar antes y después" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">${arrows}</button></div>${b.descripcion ? `<p class="ba-desc">${b.descripcion}</p>` : ''}`;
             const ba = $('.ba'), kn = $('.knob'); let drag = false;
             const set = v => { v = Math.max(0, Math.min(100, v)); ba.style.setProperty('--p', v + '%'); kn.setAttribute('aria-valuenow', Math.round(v)) };
             const at = e => { const r = ba.getBoundingClientRect(); set((e.clientX - r.left) / r.width * 100) };

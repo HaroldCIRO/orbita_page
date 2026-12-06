@@ -1,7 +1,7 @@
 /* =====================================================================
    PROCESOS DE FABRICACIÓN y ANTES Y DESPUÉS — archivo de contenido
-   Procesos: cambia "imagen" por la ruta de tu foto (ej. "/img/procesos/corte.jpg").
-             Para un video agrega  video: "/video/corte.mp4"  (opcional).
+   Procesos: cambia "imagen" por la ruta de tu foto (ej. "img/procesos/corte.jpg").
+             Para un video agrega  video: "video/corte.mp4"  (opcional).
              Sin imagen se muestra un fondo de color.
    Antes y después: un proyecto solo aparece si tiene "antes" Y "despues".
              Usa fotos del mismo encuadre y proporción.
@@ -15,5 +15,5 @@ const PROCESOS = [
 ];
 const ANTES_DESPUES = [
     // EJEMPLO PROVISIONAL con fotos de muestra: reemplaza por fotos reales o bórralo.
-    { titulo: "Ejemplo de comparación (provisional)", descripcion: "Reemplaza estas fotos por el estado inicial y el resultado de un proyecto real.", antes: "/img/banner_2.png", despues: "/img/Closet_Vestier_1.jpg", activo: true }
+    { titulo: "Ejemplo de comparación (provisional)", descripcion: "Reemplaza estas fotos por el estado inicial y el resultado de un proyecto real.", antes: "img/banner_2.png", despues: "img/Closet_Vestier_1.jpg", activo: true }
 ];

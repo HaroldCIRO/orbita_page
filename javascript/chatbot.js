@@ -16,15 +16,15 @@ const CHATBOT = {
     respuestas: [
         { id: "saludo", palabras: ["hola", "buenas", "buenos dias", "buenas tardes", "hey"], texto: "¡Hola! ¿En qué te puedo ayudar?" },
         { id: "servicios", etiqueta: "Qué hacen", palabras: ["servicio", "que hacen", "lineas", "productos", "ofrecen"], texto: "Diseñamos mobiliario personalizado en tres líneas: exhibidores de gorras y tenis, closets y vestidores, y muebles a medida." },
-        { id: "exhibidores", palabras: ["exhibidor", "gorra", "tenis", "zapatilla", "coleccion"], texto: "Creamos exhibidores a medida para organizar y mostrar tu colección de gorras y tenis, con iluminación y acabados en madera.", enlace: { texto: "Ver exhibidores", url: "/html/exhibidores.html" } },
-        { id: "closets", palabras: ["closet", "vestidor", "armario", "ropa", "guardarropa"], texto: "Diseñamos closets y vestidores que aprovechan cada centímetro: módulos, cajoneras, barras e iluminación integrada.", enlace: { texto: "Ver closets y vestidores", url: "/html/closets.html" } },
-        { id: "muebles", palabras: ["mueble", "consola", "sala", "entretenimiento", "tv", "almacenamiento"], texto: "Fabricamos muebles a medida para tu espacio: consolas, muebles de sala, centros de entretenimiento y almacenamiento integrado.", enlace: { texto: "Ver muebles a medida", url: "/html/muebles.html" } },
+        { id: "exhibidores", palabras: ["exhibidor", "gorra", "tenis", "zapatilla", "coleccion"], texto: "Creamos exhibidores a medida para organizar y mostrar tu colección de gorras y tenis, con iluminación y acabados en madera.", enlace: { texto: "Ver exhibidores", url: "html/exhibidores.html" } },
+        { id: "closets", palabras: ["closet", "vestidor", "armario", "ropa", "guardarropa"], texto: "Diseñamos closets y vestidores que aprovechan cada centímetro: módulos, cajoneras, barras e iluminación integrada.", enlace: { texto: "Ver closets y vestidores", url: "html/closets.html" } },
+        { id: "muebles", palabras: ["mueble", "consola", "sala", "entretenimiento", "tv", "almacenamiento"], texto: "Fabricamos muebles a medida para tu espacio: consolas, muebles de sala, centros de entretenimiento y almacenamiento integrado.", enlace: { texto: "Ver muebles a medida", url: "html/muebles.html" } },
         { id: "cotizar", etiqueta: "Cómo cotizar", palabras: ["cotiz", "precio", "costo", "cuanto cuesta", "valor", "presupuesto"], texto: "Cada proyecto se hace a la medida, por eso el valor depende de tu espacio, los materiales y el diseño. Cuéntanos tu idea por WhatsApp y te preparamos una propuesta.", wa: "Hola, quiero cotizar un proyecto de mobiliario personalizado." },
         { id: "tiempos", palabras: ["tiempo", "demora", "tarda", "entrega", "cuando"], texto: "Los tiempos dependen del tipo de proyecto. Escríbenos por WhatsApp con tu idea y te damos una estimación.", wa: "Hola, quiero saber los tiempos de entrega de un proyecto." },
-        { id: "proceso", etiqueta: "Cómo trabajan", palabras: ["proceso", "como trabajan", "como funciona", "pasos", "fabricacion"], texto: "Primero nos cuentas tu idea, luego definimos la propuesta con tus medidas y referencias, y después damos forma al proyecto. Puedes ver las etapas de fabricación en Proyectos.", enlace: { texto: "Ver procesos", url: "/html/proyectos.html#procesos" } },
-        { id: "materiales", etiqueta: "Materiales", palabras: ["material", "madera", "nogal", "acabado", "color", "textura"], texto: "Puedes explorar materiales y acabados en nuestra página de Proyectos.", enlace: { texto: "Ver materiales", url: "/html/proyectos.html#materiales" } },
-        { id: "proyectos", palabras: ["proyecto", "trabajos", "antes y despues", "fotos", "galeria"], texto: "En Proyectos encuentras ejemplos de nuestro trabajo, procesos y comparaciones.", enlace: { texto: "Ver proyectos", url: "/html/proyectos.html" } },
-        { id: "catalogo", palabras: ["catalogo", "referencias", "disenos", "modelos"], texto: "En el catálogo puedes ver diseños de referencia y cotizar el que te guste.", enlace: { texto: "Ver catálogo", url: "/html/catalogo.html" } },
+        { id: "proceso", etiqueta: "Cómo trabajan", palabras: ["proceso", "como trabajan", "como funciona", "pasos", "fabricacion"], texto: "Primero nos cuentas tu idea, luego definimos la propuesta con tus medidas y referencias, y después damos forma al proyecto. Puedes ver las etapas de fabricación en Proyectos.", enlace: { texto: "Ver procesos", url: "html/proyectos.html#procesos" } },
+        { id: "materiales", etiqueta: "Materiales", palabras: ["material", "madera", "nogal", "acabado", "color", "textura"], texto: "Puedes explorar materiales y acabados en nuestra página de Proyectos.", enlace: { texto: "Ver materiales", url: "html/proyectos.html#materiales" } },
+        { id: "proyectos", palabras: ["proyecto", "trabajos", "antes y despues", "fotos", "galeria"], texto: "En Proyectos encuentras ejemplos de nuestro trabajo, procesos y comparaciones.", enlace: { texto: "Ver proyectos", url: "html/proyectos.html" } },
+        { id: "catalogo", palabras: ["catalogo", "referencias", "disenos", "modelos"], texto: "En el catálogo puedes ver diseños de referencia y cotizar el que te guste.", enlace: { texto: "Ver catálogo", url: "html/catalogo.html" } },
         { id: "ubicacion", palabras: ["donde", "ubicacion", "ciudad", "medellin", "direccion", "taller"], texto: "Estamos en {ciudad}." },
         { id: "contacto", etiqueta: "Contacto", palabras: ["contacto", "whatsapp", "telefono", "celular", "correo", "email", "escribir", "hablar"], texto: "Puedes escribirnos por WhatsApp al +{whatsapp} o al correo {email}.", wa: "Hola, quiero solicitar información." },
         { id: "gracias", palabras: ["gracias", "chao", "adios", "listo"], texto: "¡Con gusto! Si necesitas algo más, aquí estaré." }
@@ -32,6 +32,8 @@ const CHATBOT = {
 };
 
 (() => {
+    const cbBase = location.pathname.includes('/html/') ? '../' : '';
+    const fixUrl = u => (!u || /^(https?:|data:|mailto:|#)/.test(u)) ? u : cbBase + u.replace(/^\/+/, '');
     const norm = t => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
     const fill = t => t.replace('{ciudad}', CONFIG.city).replace('{whatsapp}', CONFIG.whatsapp).replace('{email}', CONFIG.email);
     const find = txt => {
@@ -44,7 +46,7 @@ const CHATBOT = {
     const btn = $('.cb-btn'), box = $('#cb'), msgs = $('#cbm'), qs = $('#cbq'), inp = $('#cbi');
     const say = (t, who, extra) => {
         const d = document.createElement('div'); d.className = 'cb-msg ' + who; d.textContent = t;
-        if (extra) { const a = document.createElement('a'); a.href = extra.url; a.textContent = extra.texto; if (extra.ext) { a.target = '_blank'; a.rel = 'noopener' } d.append(document.createElement('br'), a) }
+        if (extra) { const a = document.createElement('a'); a.href = fixUrl(extra.url); a.textContent = extra.texto; if (extra.ext) { a.target = '_blank'; a.rel = 'noopener' } d.append(document.createElement('br'), a) }
         msgs.append(d); msgs.scrollTop = msgs.scrollHeight;
     };
     const reply = r => {
